@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive AC Control</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="shell bar">
+<div class="brand"><svg width="37" height="37" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="12" fill="#c6ef98"/><g stroke="#113c39" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M7 15h13c7 0 5-9 0-5M7 20h21M10 25h10c7 0 5 8 0 5"/></g></svg>Adaptive AC <span>Control</span></div>
+<div class="state"><i></i> Nur Beobachtung</div>
+<button id="prefs" class="ghost">Einstellungen</button></div></header>
+<main class="shell">
+<div class="lead"><div><div class="tag" id="source">DATEN WERDEN GELADEN</div>
+<h1>Raumklima</h1></div><div class="tabs" id="zones"></div></div>
+<div class="toolbar">
+<label>Innengerät<select id="devices"></select></label>
+<label>Von<input type="datetime-local" id="start"></label>
+<label>Bis<input type="datetime-local" id="end"></label>
+<button id="day" class="light">24 h</button><button id="load">Verlauf laden</button>
+</div>
+<div id="status" role="status"></div>
+<div id="results" hidden>
+<div class="stats" id="kpi"></div>
+<div class="layout">
+<article class="plot">
+<div class="row"><h2>Temperaturverlauf</h2><label class="inline"><input id="inside" type="checkbox"> Gerätefühler</label></div>
+<div class="legend"><span>Raum</span><span class="gold">Raumziel</span><span class="blue" id="insLabel" hidden>Gerätefühler</span><span class="gray">Komfortband</span></div>
+<div class="graph" id="temp"></div>
+<div class="row sub"><h2>Gerätesollwert</h2><b class="chip">Simulation</b></div>
+<div class="legend"><span class="gray">Gemeldet</span><span class="violet">Vorschlag</span></div>
+<div class="graph" id="commands"></div>
+<p class="hint" id="hover">Mit dem Zeiger über die Kurven fahren, um einzelne Messwerte zu prüfen.</p>
+</article>
+<article class="lab"><div class="tag">WAS WÄRE, WENN?</div><h2>Regelung testen</h2>
+<p class="hint">Nur die Stellvorschläge ändern sich. Die Raumkurve bleibt gemessen.</p>
+<div id="controls"></div>
+<div class="row"><label for="profile">Lernbasis</label><select id="profile"><option value="fit">Zeitraum</option><option value="saved">Hintergrund</option><option value="none">Ohne Modell</option></select></div>
+<div id="compare"></div><button class="light" id="reset">Profilwerte verwenden</button>
+</article></div>
+<div class="sectionhead"><div class="tag">WIE DIE WERTE ENTSTEHEN</div><h2>Lernprofil</h2></div>
+<div id="learn"></div>
+<div class="layout bottom"><article id="sensor"></article><article id="motor"></article></div>
+<details><summary>Messpunkte und Entscheidungen</summary><p class="hint">Eine Zeile pro Änderung am Raumfühler. Die letzten 250 Punkte sind hier sichtbar.</p><div id="rows"></div></details>
+</div>
+<footer>Adaptive AC Control · 0.1.0 <span>Lokale Daten · Keine Gerätebefehle</span></footer>
+</main>
+<dialog id="settings"><form id="config">
+<div class="row"><h2>Bereiche einrichten</h2><button type="button" class="light" id="close">Schließen</button></div>
+<p class="hint">Einstellungen gelten nur in dieser App. Eine Änderung der Messquellen oder Parameter startet die Berechnung des betreffenden Lernprofils neu. Eine Pause hält den letzten Lernstand fest.</p>
+<div class="row wrap"><label class="upload">Profil importieren<input type="file" id="import" accept=".json,application/json"></label><button type="button" id="export" class="light">Profil exportieren</button></div>
+<div id="fields"></div><datalist id="entities"></datalist>
+<div class="row sticky"><p id="msg" role="alert"></p><button id="save">Lokal speichern</button></div></form></dialog>
+<script src="ui.js"></script></body></html>
